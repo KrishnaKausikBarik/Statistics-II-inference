@@ -1,15 +1,19 @@
 # Statistics: Concepts, Descriptions & Formulas
 
-Quick revision notes covering **Sampling, Confidence Intervals,
-Hypothesis Testing, t-tests, Chi-square tests, Correlation and
-Causation**.
+Simple revision notes for **Sampling, Confidence Intervals, Hypothesis
+Testing, t-tests, Chi-square Tests, Correlation and Causation**.
+
+> **Formula display:** This README uses GitHub-compatible math
+> delimiters: `$...$` for inline formulas and `$$...$$` for displayed
+> formulas. View it on GitHub or in a Markdown editor that supports
+> LaTeX math rendering.
 
 ------------------------------------------------------------------------
 
 ## 1. Sampling
 
 **Sampling** is the process of selecting a smaller group (sample) from a
-larger group (population) to learn about the population.
+larger group (population) to learn about that population.
 
 ### Key terms
 
@@ -23,10 +27,10 @@ larger group (population) to learn about the population.
   -----------------------------------------------------------------------
   Method                              Description
   ----------------------------------- -----------------------------------
-  Simple random sampling              Every member of the population has
-                                      an equal chance of being selected.
+  Simple random sampling              Every member has an equal chance of
+                                      being selected.
 
-  Systematic sampling                 Select every (k)-th member after
+  Systematic sampling                 Select every $k$-th member after
                                       choosing a starting point.
 
   Stratified sampling                 Divide the population into
@@ -35,19 +39,22 @@ larger group (population) to learn about the population.
 
   Cluster sampling                    Divide the population into
                                       clusters, randomly select clusters,
-                                      and study the members of selected
+                                      and study members of selected
                                       clusters.
 
   Convenience sampling                Select participants who are easiest
                                       to access.
   -----------------------------------------------------------------------
 
-**Systematic sampling interval:**
+**Systematic sampling interval**
 
-\[ k = `\frac{N}{n}`{=tex} \]
+$$
+k = \\frac{N}{n}
+$$
 
-Where: - (N) = population size - (n) = required sample size - (k) =
-sampling interval
+-   $N$ = population size
+-   $n$ = required sample size
+-   $k$ = sampling interval
 
 ------------------------------------------------------------------------
 
@@ -58,10 +65,13 @@ unknown population parameter, such as the population mean.
 
 ### Standard error of the mean
 
-\[ SE = `\frac{s}{\sqrt{n}}`{=tex} \]
+$$
+SE = \\frac{s}{\\sqrt{n}}
+$$
 
-Where: - (SE) = standard error - (s) = sample standard deviation - (n) =
-sample size
+-   $SE$ = standard error
+-   $s$ = sample standard deviation
+-   $n$ = sample size
 
 **Description:** Standard error measures how much the sample mean is
 expected to vary from sample to sample. A larger sample generally gives
@@ -71,20 +81,30 @@ a smaller standard error.
 
 General form:
 
-\[ CI = `\bar`{=tex}{x} `\pm `{=tex}(`\text{critical value}`{=tex}
-`\times `{=tex}SE) \]
+$$
+CI = \\bar{x} \\pm (\\text{critical value} \\times SE)
+$$
 
-When population standard deviation is unknown, use the t-distribution:
+When the population standard deviation is unknown, use the
+t-distribution:
 
-\[ CI = `\bar`{=tex}{x} `\pm `{=tex}t\^\*
-`\left`{=tex}(`\frac{s}{\sqrt{n}}`{=tex}`\right`{=tex}) \]
+$$
+CI = \\bar{x} \\pm t^* \\left(\\frac{s}{\\sqrt{n}}\\right)
+$$
 
-Where: - (`\bar`{=tex}{x}) = sample mean - (t\^\*) = critical t-value
-for the chosen confidence level and degrees of freedom - (s) = sample
-standard deviation - (n) = sample size - Degrees of freedom: (df = n -
-1)
+-   $\\bar{x}$ = sample mean
+-   $t^*$ = critical t-value for the chosen confidence level and degrees
+    of freedom
+-   $s$ = sample standard deviation
+-   $n$ = sample size
 
-**95% confidence level:** If we repeatedly take samples and calculate
+Degrees of freedom for a one-sample t interval:
+
+$$
+df = n - 1
+$$
+
+**95% confidence:** If we repeatedly take samples and calculate
 intervals using this method, about 95% of those intervals will contain
 the true population mean. It does not mean that the fixed interval from
 one sample has a 95% probability of containing the mean.
@@ -96,11 +116,9 @@ one sample has a 95% probability of containing the mean.
 **Hypothesis testing** uses sample data to evaluate a claim about a
 population.
 
-### Types of hypotheses
-
--   **Null hypothesis ((H_0)):** The default claim, often stating that
+-   **Null hypothesis ($H_0$):** The default claim, often stating that
     there is no difference or no relationship.
--   **Alternative hypothesis ((H_1)):** States that a difference or
+-   **Alternative hypothesis ($H_1$):** States that a difference or
     relationship exists.
 
 ### P-value
@@ -110,14 +128,15 @@ true, of obtaining a result at least as extreme as the observed result.
 
 ### Decision rule
 
-Let (`\alpha`{=tex}) be the significance level, commonly (0.05).
+Let $\\alpha$ be the significance level, commonly $0.05$.
 
-\[ `\text{If p-value}`{=tex} \<
-`\alpha`{=tex},`\quad `{=tex}`\text{reject }`{=tex} H_0 \]
+$$
+\\text{If p-value} < \\alpha, \\quad \\text{reject } H_0
+$$
 
-\[ `\text{If p-value}`{=tex}
-`\geq `{=tex}`\alpha`{=tex},`\quad `{=tex}`\text{fail to reject }`{=tex}
-H_0 \]
+$$
+\\text{If p-value} \\geq \\alpha, \\quad \\text{fail to reject } H_0
+$$
 
 **Important:** A p-value is not the probability that the null hypothesis
 is true.
@@ -126,35 +145,39 @@ is true.
 
 ## 4. t-Tests
 
-A **t-test** is a statistical test used to compare means. It is commonly
-used when the population standard deviation is unknown and is estimated
-from sample data.
+A **t-test** is used to compare means. It is commonly used when the
+population standard deviation is unknown and is estimated from sample
+data.
 
 ### 4.1 One-sample t-test
 
 **Purpose:** Checks whether one sample mean is significantly different
 from a hypothesized population mean.
 
-\[ t = `\frac{\bar{x} - \mu_0}{s/\sqrt{n}}`{=tex} \]
+$$
+t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}
+$$
 
-Where: - (`\bar`{=tex}{x}) = sample mean - (`\mu`{=tex}\_0) =
-hypothesized population mean - (s) = sample standard deviation - (n) =
-sample size
+-   $\\bar{x}$ = sample mean
+-   $\\mu_0$ = hypothesized population mean
+-   $s$ = sample standard deviation
+-   $n$ = sample size
 
 **Example question:** Is the average math score different from 70?
 
-### 4.2 Independent two-sample t-test
+### 4.2 Independent two-sample t-test (Welch's t-test)
 
 **Purpose:** Compares the means of two separate, independent groups.
+Welch's test does not assume equal population variances.
 
-Welch's t-test (does not assume equal population variances):
+$$
+t = \\frac{\\bar{x}_1 - \\bar{x}_2}
+{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}
+$$
 
-\[ t = `\frac{\bar{x}_1-\bar{x}_2}`{=tex}
-{`\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}`{=tex}} \]
-
-Where: - (`\bar`{=tex}{x}\_1,`\bar`{=tex}{x}\_2) = means of the two
-groups - (s_1,s_2) = sample standard deviations - (n_1,n_2) = sample
-sizes
+-   $\\bar{x}_1, \\bar{x}_2$ = means of the two groups
+-   $s_1, s_2$ = sample standard deviations
+-   $n_1, n_2$ = sample sizes
 
 **Example question:** Is the average math score different between male
 and female students?
@@ -162,14 +185,16 @@ and female students?
 ### 4.3 Paired t-test
 
 **Purpose:** Compares two related measurements, such as two subject
-scores from the same students.
+scores from the same students. First calculate the difference for each
+pair.
 
-First calculate the difference for each pair. Then:
+$$
+t = \\frac{\\bar{d}}{s_d / \\sqrt{n}}
+$$
 
-\[ t = `\frac{\bar{d}}{s_d/\sqrt{n}}`{=tex} \]
-
-Where: - (`\bar`{=tex}{d}) = mean of the paired differences - (s_d) =
-standard deviation of the paired differences - (n) = number of pairs
+-   $\\bar{d}$ = mean of the paired differences
+-   $s_d$ = standard deviation of the paired differences
+-   $n$ = number of pairs
 
 **Example question:** Do the same students have different average math
 and reading scores?
@@ -185,7 +210,7 @@ and reading scores?
 
 ------------------------------------------------------------------------
 
-## 5. Chi-Square Tests
+## 5. Chi-square Tests
 
 Chi-square tests are used with **categorical data**, usually counts in
 categories.
@@ -195,31 +220,42 @@ categories.
 **Purpose:** Checks whether observed category counts differ from counts
 expected under a specified distribution.
 
-\[ `\chi`{=tex}\^2 = `\sum `{=tex}`\frac{(O_i-E_i)^2}{E_i}`{=tex} \]
+$$
+\\chi^2 = \\sum \\frac{(O_i - E_i)^2}{E_i}
+$$
 
-Where: - (O_i) = observed frequency in category (i) - (E_i) = expected
-frequency in category (i) - (`\sum`{=tex}) = add the contributions
-across all categories
+-   $O_i$ = observed frequency in category $i$
+-   $E_i$ = expected frequency in category $i$
+-   $\\sum$ = add the contributions across all categories
 
 ### 5.2 Chi-square test of independence
 
 **Purpose:** Checks whether two categorical variables are associated or
 independent.
 
-\[ `\chi`{=tex}\^2 = `\sum`{=tex}\_i `\sum`{=tex}\_j
-`\frac{(O_{ij}-E_{ij})^2}{E_{ij}}`{=tex} \]
+$$
+\\chi^2 = \\sum_i \\sum_j
+\\frac{(O_{ij} - E_{ij})^2}{E_{ij}}
+$$
 
 Expected frequency for each cell:
 
-\[ E\_{ij} = `\frac{(\text{row total})(\text{column total})}`{=tex}
-{`\text{grand total}`{=tex}} \]
+$$
+E_{ij} =
+\\frac{(\\text{row total})(\\text{column total})}
+{\\text{grand total}}
+$$
 
 Degrees of freedom:
 
-\[ df = (r-1)(c-1) \]
+$$
+df = (r - 1)(c - 1)
+$$
 
-Where: - (r) = number of rows - (c) = number of columns - (O\_{ij}) =
-observed count in a cell - (E\_{ij}) = expected count in that cell
+-   $r$ = number of rows
+-   $c$ = number of columns
+-   $O_{ij}$ = observed count in a cell
+-   $E_{ij}$ = expected count in a cell
 
 **Example question:** Is gender associated with whether a student
 completed a test preparation course?
@@ -241,18 +277,27 @@ causes the other.
 
 ### Pearson correlation coefficient
 
-\[ r = `\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}`{=tex}
-{`\sqrt{\sum (x_i-\bar{x})^2 \sum (y_i-\bar{y})^2}`{=tex}} \]
+$$
+r =
+\\frac{
+\\sum (x_i - \\bar{x})(y_i - \\bar{y})
+}{
+\\sqrt{
+\\left[\\sum (x_i - \\bar{x})^2\\right]
+\\left[\\sum (y_i - \\bar{y})^2\\right]
+}
+}
+$$
 
-The correlation coefficient (r) ranges from (-1) to (+1).
+The correlation coefficient $r$ ranges from $-1$ to $+1$.
 
-  Value        Interpretation
-  ------------ -------------------------------------
-  (r=+1)       Perfect positive linear correlation
-  (0\<r\<1)    Positive linear correlation
-  (r=0)        No linear correlation
-  (-1\<r\<0)   Negative linear correlation
-  (r=-1)       Perfect negative linear correlation
+  Value of $r$   Interpretation
+  -------------- -------------------------------------
+  $r = +1$       Perfect positive linear correlation
+  $0 < r < 1$    Positive linear correlation
+  $r = 0$        No linear correlation
+  $-1 < r < 0$   Negative linear correlation
+  $r = -1$       Perfect negative linear correlation
 
 -   **Positive correlation:** Both variables tend to increase or
     decrease together.
@@ -267,15 +312,18 @@ The correlation coefficient (r) ranges from (-1) to (+1).
 another variable.
 
 A randomized controlled experiment can provide strong evidence of
-causation: 1. Randomly assign participants to treatment and control
-groups. 2. Apply the treatment to the treatment group. 3. Measure the
-outcome in both groups. 4. Compare the outcomes.
+causation:
+
+1.  Randomly assign participants to treatment and control groups.
+2.  Apply the treatment to the treatment group.
+3.  Measure the outcome in both groups.
+4.  Compare the outcomes.
 
 Random assignment helps reduce the influence of confounding variables.
 
-**Important principle: Correlation does not imply causation.** Two
-variables may move together because of a third variable, coincidence, or
-another explanation.
+**Important:** Correlation does not imply causation. Two variables may
+move together because of a third variable, coincidence, or another
+explanation.
 
 ------------------------------------------------------------------------
 
@@ -314,17 +362,18 @@ another explanation.
 
 ## Key Reminders
 
--   **Sample mean** ((`\bar`{=tex}{x})) is calculated from sample data.
--   **Population mean** ((`\mu`{=tex})) is the true mean of the entire
-    population; (`\mu`{=tex}\_0) is a hypothesized value used in a
-    one-sample test.
--   **Standard deviation** describes the spread of individual
+-   **Sample mean ($\\bar{x}$):** Calculated from sample data.
+-   **Population mean ($\\mu$):** The true mean of the entire
+    population.
+-   **Hypothesized mean ($\\mu_0$):** The reference value tested in a
+    one-sample t-test.
+-   **Standard deviation ($s$):** Describes the spread of individual
     observations.
--   **Standard error** describes the variability of a sample statistic,
-    such as the sample mean.
--   **t-tests** compare means.
--   **Chi-square tests** work with categorical frequency counts.
--   **Correlation** measures association; it does not establish
+-   **Standard error ($SE$):** Describes the variability of a sample
+    statistic, such as the sample mean.
+-   **t-tests:** Compare means.
+-   **Chi-square tests:** Work with categorical frequency counts.
+-   **Correlation:** Measures association; it does not establish
     causation.
--   **Statistical significance** does not automatically mean practical
+-   **Statistical significance:** Does not automatically mean practical
     importance.
